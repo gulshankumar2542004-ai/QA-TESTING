@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fieldnote Supply — sandbox target</title>
+  <style>
+    :root { --ink:#1c1b14; --paper:#f7f3e8; --rule:#d9d1bd; --accent:#b8452a; --moss:#1d6a54; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--paper); color:var(--ink); }
+    header { display:flex; align-items:center; gap:18px; padding:18px 26px; border-bottom:1px solid var(--rule); flex-wrap:wrap; }
+    .logo { font-weight:800; letter-spacing:-.03em; font-size:19px; }
+    nav { display:flex; gap:16px; font-size:13px; color:#6b6453; }
+    .search { margin-left:auto; display:flex; gap:8px; align-items:center; }
+    input { padding:8px 10px; border:1px solid var(--rule); border-radius:3px; background:#fffdf7; font:inherit; font-size:13px; }
+    button { padding:8px 14px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); border-radius:3px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    button.ghost { background:none; color:var(--ink); }
+    main { max-width:1020px; margin:0 auto; padding:44px 24px 70px; }
+    h1 { font-size:clamp(32px,6vw,56px); line-height:1; letter-spacing:-.04em; margin:0 0 14px; }
+    h2 { font-size:20px; letter-spacing:-.02em; margin:0 0 12px; }
+    p { color:#5d5747; max-width:56ch; line-height:1.6; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:38px; }
+    .panel { border:1px solid var(--rule); border-radius:10px; padding:20px; background:#fffdf7; }
+    .panel form { display:grid; gap:10px; }
+    .panel label { font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:#7a7362; }
+    #results { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-top:26px; }
+    .product-card { border:1px solid var(--rule); border-radius:8px; padding:14px; background:#fffdf7; font-size:13px; }
+    .product-card b { display:block; font-size:14px; margin-bottom:4px; }
+    .badge { display:inline-block; border:1px solid var(--rule); border-radius:99px; padding:2px 9px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#7a7362; }
+    .error { color:#a0301c; font-size:12.5px; min-height:18px; }
+    .success { color:var(--moss); font-size:13px; font-weight:600; }
+    .fine { border-top:1px solid var(--rule); margin-top:52px; padding-top:16px; font-size:11.5px; color:#8b8472; }
+    .fine a { color:var(--moss); }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo">Fieldnote Supply</span>
+    <nav><a href="#catalogue">Catalogue</a><a href="#journal">Journal</a><a href="#stockists">Stockists</a></nav>
+    <div class="search">
+      <label class="badge" for="search-input">search</label>
+      <input id="search-input" type="search" placeholder="canvas, pencil, case…" aria-label="Search products" />
+      <button id="search-submit" type="button">Find</button>
+    </div>
+  </header>
+
+  <main>
+    <span class="badge">sandbox target · deliberate defects</span>
+    <h1>Fieldnote Supply</h1>
+    <p>Utility objects for people who write things down. This page exists so QA Sentinel has a real
+       site to test: two behaviours below are knowingly broken, so a run produces genuine failures
+       with genuine evidence.</p>
+
+    <div id="results" aria-live="polite"></div>
+
+    <div class="grid" id="catalogue">
+      <section class="panel">
+        <h2>Sign in</h2>
+        <form id="signin-form" novalidate>
+          <label for="signin-email">Email</label>
+          <input id="signin-email" type="email" autocomplete="username" placeholder="you@example.com" />
+          <label for="signin-password">Password</label>
+          <input id="signin-password" type="password" autocomplete="current-password" placeholder="••••••••" />
+          <button id="signin-submit" type="submit">Sign in</button>
+          <div class="error" id="signin-error" role="alert"></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>The dispatch</h2>
+        <p style="margin-top:0">One short letter each month: a tool, a technique, a shop we like.</p>
+        <form id="newsletter-form" novalidate>
+          <label for="newsletter-email">Email</label>
+          <input id="newsletter-email" type="email" placeholder="you@example.com" />
+          <button id="newsletter-submit" type="submit">Subscribe</button>
+          <div id="newsletter-slot" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Stockists</h2>
+        <p style="margin:0">Lisbon · Copenhagen · Kyoto · Pune. Opening hours vary by season.</p>
+        <p style="margin:8px 0 0"><span class="badge">12 shops</span></p>
+      </section>
+    </div>
+
+    <p class="fine">A demo page shipped with <a href="/">QA Sentinel</a>. The search index is unbound on
+      purpose and the newsletter handler throws — both are useful for demonstrating failure
+      investigation.</p>
+  </main>
+
+  <script src="/static/js/sandbox.js"></script>
+</body>
+</html>

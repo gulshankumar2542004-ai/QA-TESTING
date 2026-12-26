@@ -1,0 +1,10 @@
+{
+  "name": "QA Sentinel",
+  "short_name": "Sentinel",
+  "description": "Automated website testing and evidence-first failure investigation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1ece0",
+  "theme_color": "#c8452a",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
